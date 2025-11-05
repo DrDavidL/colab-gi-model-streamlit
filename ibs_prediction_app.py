@@ -273,10 +273,25 @@ def main():
     initialize_session_state()
     
     # Header
-    st.markdown('<h1 class="main-header">🏥 IBS Prediction Clinical Decision Support Tool</h1>', 
+    st.markdown('<h1 class="main-header">🏥 IBS Prediction Clinical Decision Support Tool</h1>',
                 unsafe_allow_html=True)
-    st.markdown('<p class="sub-header">Machine Learning-Based Risk Assessment for Irritable Bowel Syndrome</p>', 
+    st.markdown('<p class="sub-header">Machine Learning-Based Risk Assessment for Irritable Bowel Syndrome</p>',
                 unsafe_allow_html=True)
+
+    # Prominent educational notice
+    st.warning("""
+    ⚠️ **EDUCATIONAL DEMONSTRATION ONLY**
+
+    This application uses **synthetic sample data** for teaching purposes about data science and AI in healthcare.
+    While the machine learning methods and clinical framework demonstrated here are appropriate for real-world
+    applications, the included sample models were trained on synthetically generated data.
+
+    **For Educational Use:** This tool is designed to teach concepts in clinical predictive modeling,
+    feature engineering, and AI deployment in healthcare settings.
+
+    **Not for Clinical Use:** Do not use this tool or the sample models for actual patient care or clinical decisions.
+    """)
+    st.markdown("---")
     
     # Sidebar for model loading
     with st.sidebar:
@@ -298,7 +313,7 @@ def main():
             # Sample data section
             st.subheader("📦 Sample Data Options")
 
-            st.info("Using pre-loaded models from sample_data folder")
+            st.info("🎓 **Educational Sample Data**\n\nUsing pre-loaded models trained on synthetic data from the sample_data folder. These models demonstrate the methodology but should not be used for actual clinical decisions.")
 
             # Load preprocessor button
             if st.button("Load Sample Preprocessor", use_container_width=True):
@@ -626,11 +641,18 @@ def main():
     # Footer
     st.markdown("---")
     st.markdown("""
-    <div style='text-align: center; color: #666; font-size: 0.9rem;'>
-    <p><strong>Disclaimer:</strong> This tool is for research and educational purposes only. 
-    It should not replace clinical judgment or be used as the sole basis for clinical decisions.
-    Always consult with qualified healthcare professionals for diagnosis and treatment.</p>
-    <p>Model Performance: Training accuracy and validation metrics should be reviewed before clinical deployment.</p>
+    <div style='text-align: center; background-color: #fff3cd; padding: 1.5rem; border-radius: 8px; border: 2px solid #ffc107; margin-top: 2rem;'>
+    <h3 style='color: #856404; margin-top: 0;'>⚠️ Important Disclaimer</h3>
+    <p style='color: #856404; font-size: 1rem;'><strong>Educational Tool - Synthetic Data:</strong>
+    This application is designed for <strong>teaching and demonstration purposes only</strong>.
+    The included sample models were trained on <strong>synthetically generated data</strong>, not real patient data.</p>
+    <p style='color: #856404; font-size: 0.95rem;'>
+    While the machine learning methodologies, clinical frameworks, and deployment approaches demonstrated here
+    are appropriate for real-world healthcare applications, this specific implementation should <strong>never be used
+    for actual patient care or clinical decision-making</strong>.</p>
+    <p style='color: #856404; font-size: 0.9rem;'>
+    <strong>For Clinical Deployment:</strong> Real-world applications require training on validated clinical datasets,
+    regulatory compliance review, clinical validation studies, and appropriate oversight by qualified healthcare professionals.</p>
     </div>
     """, unsafe_allow_html=True)
 
